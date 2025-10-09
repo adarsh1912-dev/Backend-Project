@@ -6,7 +6,20 @@ const app = express();
 dotenv.config({
     path: "/.env"
 });
-connectDB();
+connectDB()
+.then(() => {
+    app.on("error", (err) => {
+        console.error("Server error:", err);
+        throw err;
+    });
+
+    app.listen(process.env.PORT || 8000, () => {
+        console.log(`Server started on port ${process.env.PORT || 8000}`);
+    });
+})
+.catch((error) => {
+    console.error("Error connecting to MongoDB:", error);
+});
 
 /*
 
@@ -29,3 +42,4 @@ connectDB();
 })();
 
 */
+
